@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Интерактивный образовательный сайт о космосе, планетах и астрономии. 3D модель солнечной системы, викторина, карта звездного неба и космические миссии.">
+    <meta name="keywords" content="астрономия, космос, планеты, солнечная система, 3D, викторина, образование, наука">
+    <meta name="author" content="Astronomy Project">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://astronomy-project.com">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://astronomy-project.com">
+    <meta property="og:title" content="Космическое Путешествие | Интерактивная Астрономия">
+    <meta property="og:description" content="Исследуйте Вселенную через интерактивную 3D модель, викторины и карту звездного неба">
+    <meta property="og:image" content="https://astronomy-project.com/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://astronomy-project.com">
+    <meta property="twitter:title" content="Космическое Путешествие | Интерактивная Астрономия">
+    <meta property="twitter:description" content="Исследуйте Вселенную через интерактивную 3D модель, викторины и карту звездного неба">
+    <meta property="twitter:image" content="https://astronomy-project.com/twitter-image.jpg">
+    
+    <!-- Theme and PWA -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Астрономия">
+    
+    <title>Космическое Путешествие | Астрономия - 3D Солнечная Система, Викторина, Карта Звездного Неба</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Астрономия - Космическое Путешествие",
+      "url": "https://astronomy-project.com",
+      "description": "Интерактивный образовательный сайт о космосе и астрономии",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Astronomy Project"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Animated Starfield Background -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Главное меню">
+        <div class="nav-container">
+            <div class="logo" aria-label="Логотип сайта">🌌 АСТРОНОМИЯ</div>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#hero" role="menuitem" data-i18n="nav.home" aria-label="Перейти на главную">Главная</a></li>
+                <li role="none"><a href="#planets" role="menuitem" data-i18n="nav.planets" aria-label="Перейти к планетам">Планеты</a></li>
+                <li role="none"><a href="#galaxies" role="menuitem" data-i18n="nav.galaxies" aria-label="Перейти к галактикам">Галактики</a></li>
+                <li role="none"><a href="#phenomena" role="menuitem" data-i18n="nav.phenomena" aria-label="Перейти к феноменам">Феномены</a></li>
+                <li role="none"><a href="#explore" role="menuitem" data-i18n="nav.explore" aria-label="Перейти к исследованию">Исследование</a></li>
+                <li role="none"><a href="#quiz" role="menuitem" data-i18n="nav.quiz" aria-label="Перейти к викторине">Викторина</a></li>
+                <li role="none"><a href="#missions" role="menuitem" data-i18n="nav.missions" aria-label="Перейти к миссиям">Миссии</a></li>
+            </ul>
+            <div class="nav-controls" role="group" aria-label="Управление">
+                <button id="search-btn" class="nav-icon-btn" title="Поиск" aria-label="Открыть поиск">🔍</button>
+                <button id="music-toggle" class="nav-icon-btn" title="Музыка" aria-label="Включить фоновую музыку" aria-pressed="false">🔇</button>
+                <button id="lang-toggle" class="nav-icon-btn" data-lang="ru" aria-label="Переключить язык на английский">🌐 RU</button>
+                <button id="lang-kz" class="nav-icon-btn" data-lang="kk" aria-label="Переключить на казахский">🌐 KK</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal">
+        <div class="modal-content search-modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Поиск по сайту</h2>
+            <input type="text" id="search-input" placeholder="Введите запрос..." autocomplete="off">
+            <div id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="modal registration-modal">
+        <div class="modal-content registration-content">
+            <div class="registration-header">
+                <h2>🚀 Создайте свое Космическое Портфолио</h2>
+                <p>Зарегистрируйтесь и начните своё путешествие по Вселенной!</p>
+            </div>
+            
+            <form id="registration-form" class="registration-form">
+                <div class="form-group">
+                    <label for="user-firstname">Имя</label>
+                    <input type="text" id="user-firstname" required placeholder="Юрий" autocomplete="given-name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-lastname">Фамилия</label>
+                    <input type="text" id="user-lastname" required placeholder="Гагарин" autocomplete="family-name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-email">Email</label>
+                    <input type="email" id="user-email" required placeholder="yuri@space.com" autocomplete="email">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-register">Создать портфолио</button>
+            </form>
+            
+            <div id="registration-success" class="registration-success" style="display: none;">
+                <div class="success-icon">✨</div>
+                <h3>Добро пожаловать в космос!</h3>
+                <p>Ваш уникальный космический код:</p>
+                <div class="user-code" id="user-code-display"></div>
+                <p class="code-hint">Сохраните этот код - он ваш ключ к личному портфолио</p>
+                <button class="btn btn-primary" id="go-to-portfolio">Перейти к портфолио</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Portfolio Panel -->
+    <div id="user-portfolio" class="user-portfolio">
+        <button id="portfolio-toggle" class="portfolio-toggle" aria-label="Открыть портфолио">
+            <span class="user-avatar" id="user-avatar">👤</span>
+        </button>
+        <div id="portfolio-content" class="portfolio-content">
+            <div class="portfolio-header">
+                <div class="portfolio-user-info">
+                    <div class="user-avatar-large" id="user-avatar-large">👤</div>
+                    <div>
+                        <h3 id="portfolio-username">Гость</h3>
+                        <p class="portfolio-code" id="portfolio-code">Не зарегистрирован</p>
+                    </div>
+                </div>
+                <button class="portfolio-close" aria-label="Закрыть портфолио">✕</button>
+            </div>
+            
+            <div class="portfolio-tabs">
+                <button class="portfolio-tab active" data-tab="progress">Прогресс</button>
+                <button class="portfolio-tab" data-tab="achievements">Достижения</button>
+                <button class="portfolio-tab" data-tab="profile">Профиль</button>
+            </div>
+            
+            <div class="portfolio-body">
+                <div id="portfolio-progress" class="portfolio-tab-content active">
+                    <h4>Ваши достижения</h4>
+                    <div class="progress-stats">
+                        <div class="progress-card">
+                            <div class="progress-icon">📚</div>
+                            <div class="progress-info">
+                                <span class="progress-value" id="user-quiz-score">0/10</span>
+                                <span class="progress-label">Викторины</span>
+                            </div>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">🌍</div>
+                            <div class="progress-info">
+                                <span class="progress-value" id="user-planets-explored">0/8</span>
+                                <span class="progress-label">Изучено планет</span>
+                            </div>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">⭐</div>
+                            <div class="progress-info">
+                                <span class="progress-value" id="user-level">1</span>
+                                <span class="progress-label">Уровень</span>
+                            </div>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">🏆</div>
+                            <div class="progress-info">
+                                <span class="progress-value" id="user-points">0</span>
+                                <span class="progress-label">Баллы</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="level-progress">
+                        <div class="level-bar">
+                            <div class="level-fill" id="level-fill" style="width: 0%"></div>
+                        </div>
+                        <p class="level-text">До следующего уровня: <span id="points-to-next">100</span> баллов</p>
+                    </div>
+                </div>
+                
+                <div id="portfolio-achievements" class="portfolio-tab-content">
+                    <h4>Ваши значки</h4>
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Achievements will be added dynamically -->
+                    </div>
+                </div>
+                
+                <div id="portfolio-profile" class="portfolio-tab-content">
+                    <h4>Информация профиля</h4>
+                    <div class="profile-info">
+                        <div class="profile-item">
+                            <span class="profile-label">Email:</span>
+                            <span class="profile-value" id="profile-email">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Дата регистрации:</span>
+                            <span class="profile-value" id="profile-reg-date">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Посещений:</span>
+                            <span class="profile-value" id="profile-visits">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="logout-btn">Выйти из аккаунта</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero" role="banner">
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="hero.title">Откройте для себя Вселенную</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Путешествие сквозь пространство и время</p>
+            <div class="hero-buttons" role="group" aria-label="Действия">
+                <button class="btn btn-primary" id="hero-start" data-i18n="hero.start" aria-label="Начать исследование космоса">Начать исследование</button>
+                <button class="btn btn-secondary" data-i18n="hero.learn" aria-label="Узнать больше о сайте">Узнать больше</button>
+            </div>
+        </div>
+        <div class="floating-planet" aria-hidden="true"></div>
+        <div class="scroll-indicator" aria-label="Прокрутите вниз">
+            <span aria-hidden="true">↓</span>
+        </div>
+    </section>
+
+    <!-- 3D Solar System Section -->
+    <section id="3d-solar-system" class="section solar-system-3d-section">
+        <h2 class="section-title" data-i18n="solar3d.title">3D Солнечная Система</h2>
+        <p class="section-subtitle" data-i18n="solar3d.subtitle">Интерактивная трехмерная модель - вращайте, приближайте, кликайте на планеты</p>
+
+        <div class="solar-system-3d-container">
+            <div id="solar-system-3d"></div>
+            <div class="controls-panel">
+                <h3 data-i18n="solar3d.controls.title">Управление</h3>
+                <div class="control-item">
+                    <span data-i18n="solar3d.controls.rotate">🖱️ Левая кнопка мыши</span>
+                    <span data-i18n="solar3d.controls.rotateAction">Вращение</span>
+                </div>
+                <div class="control-item">
+                    <span data-i18n="solar3d.controls.move">🖱️ Правая кнопка мыши</span>
+                    <span data-i18n="solar3d.controls.moveAction">Перемещение</span>
+                </div>
+                <div class="control-item">
+                    <span data-i18n="solar3d.controls.zoom">🖱️ Колесико</span>
+                    <span data-i18n="solar3d.controls.zoomAction">Масштаб</span>
+                </div>
+                <div class="control-item">
+                    <span data-i18n="solar3d.controls.click">🖱️ Клик по планете</span>
+                    <span data-i18n="solar3d.controls.clickAction">Информация</span>
+                </div>
+                <button id="reset-camera" class="btn btn-secondary" data-i18n="solar3d.controls.reset">Сброс камеры</button>
+                <button id="toggle-animation" class="btn btn-primary" data-i18n="solar3d.controls.pause">⏸️ Пауза</button>
+            </div>
+            <div id="planet-info-3d" class="planet-info-3d">
+                <h3 id="planet-name-3d"></h3>
+                <p id="planet-desc-3d"></p>
+                <button class="close-info-3d">✕</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar System Section -->
+    <section id="planets" class="section planets-section">
+        <h2 class="section-title" data-i18n="planets.title">Солнечная Система</h2>
+        <p class="section-subtitle" data-i18n="planets.subtitle">Исследуйте планеты нашей солнечной системы</p>
+        
+        <div class="solar-system">
+            <div class="sun"></div>
+            <div class="orbit orbit-1">
+                <div class="planet mercury" data-planet="Меркурий"></div>
+            </div>
+            <div class="orbit orbit-2">
+                <div class="planet venus" data-planet="Венера"></div>
+            </div>
+            <div class="orbit orbit-3">
+                <div class="planet earth" data-planet="Земля"></div>
+            </div>
+            <div class="orbit orbit-4">
+                <div class="planet mars" data-planet="Марс"></div>
+            </div>
+            <div class="orbit orbit-5">
+                <div class="planet jupiter" data-planet="Юпитер"></div>
+            </div>
+            <div class="orbit orbit-6">
+                <div class="planet saturn" data-planet="Сатурн"></div>
+            </div>
+        </div>
+
+        <div class="planets-grid">
+            <div class="planet-card" data-aos="fade-up" data-planet="mercury">
+                <div class="planet-icon mercury-icon"></div>
+                <h3>Меркурий</h3>
+                <p>Ближайшая к Солнцу планета с экстремальными температурами</p>
+                <div class="planet-stats">
+                    <span>Диаметр: 4,879 км</span>
+                    <span>Период обращения: 88 дней</span>
+                </div>
+                <button class="learn-more-btn">Узнать больше</button>
+            </div>
+            
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="100" data-planet="venus">
+                <div class="planet-icon venus-icon"></div>
+                <h3>Венера</h3>
+                <p>Самая горячая планета с плотной атмосферой</p>
+                <div class="planet-stats">
+                    <span>Диаметр: 12,104 км</span>
+                    <span>Период обращения: 225 дней</span>
+                </div>
+                <button class="learn-more-btn">Узнать больше</button>
+            </div>
+            
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="200" data-planet="earth">
+                <div class="planet-icon earth-icon"></div>
+                <h3>Земля</h3>
+                <p>Наш дом - единственная известная планета с жизнью</p>
+                <div class="planet-stats">
+                    <span>Диаметр: 12,742 км</span>
+                    <span>Период обращения: 365 дней</span>
+                </div>
+                <button class="learn-more-btn">Узнать больше</button>
+            </div>
+            
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="300" data-planet="mars">
+                <div class="planet-icon mars-icon"></div>
+                <h3>Марс</h3>
+                <p>Красная планета - цель будущих космических миссий</p>
+                <div class="planet-stats">
+                    <span>Диаметр: 6,779 км</span>
+                    <span>Период обращения: 687 дней</span>
+                </div>
+                <button class="learn-more-btn">Узнать больше</button>
+            </div>
+            
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="400" data-planet="jupiter">
+                <div class="planet-icon jupiter-icon"></div>
+                <h3>Юпитер</h3>
+                <p>Крупнейшая планета с великим красным пятном</p>
+                <div class="planet-stats">
+                    <span>Диаметр: 139,820 км</span>
+                    <span>Период обращения: 12 лет</span>
+                </div>
+                <button class="learn-more-btn">Узнать больше</button>
+            </div>
+            
+            <div class="planet-card" data-aos="fade-up" data-aos-delay="500" data-planet="saturn">
+                <div class="planet-icon saturn-icon"></div>
+                <h3>Сатурн</h3>
+                <p>Планета с величественными кольцами изо льда</p>
+                <div class="planet-stats">
+                    <span>Диаметр: 116,460 км</span>
+                    <span>Период обращения: 29 лет</span>
+                </div>
+                <button class="learn-more-btn">Узнать больше</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Planet Modal -->
+    <div id="planet-modal" class="modal">
+        <div class="modal-content planet-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="planet-modal-body">
+                <div class="planet-modal-icon" id="modal-planet-icon"></div>
+                <div class="planet-modal-info">
+                    <h2 id="modal-planet-name"></h2>
+                    <p id="modal-planet-description"></p>
+                    <div class="planet-detailed-stats" id="modal-planet-stats"></div>
+                    <div class="planet-facts" id="modal-planet-facts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galaxies Section -->
+    <section id="galaxies" class="section galaxies-section">
+        <h2 class="section-title">Галактики</h2>
+        <p class="section-subtitle">Огромные скопления звезд, газа и пыли</p>
+        
+        <div class="galaxies-grid">
+            <div class="galaxy-card" data-aos="zoom-in">
+                <div class="galaxy-image milky-way"></div>
+                <div class="galaxy-info">
+                    <h3>Млечный Путь</h3>
+                    <p>Наша родная галактика, содержащая более 200 миллиардов звезд. Спиральная галактика с перемычкой диаметром около 100,000 световых лет.</p>
+                    <span class="galaxy-type">Спиральная галактика</span>
+                </div>
+            </div>
+            
+            <div class="galaxy-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="galaxy-image andromeda"></div>
+                <div class="galaxy-info">
+                    <h3>Андромеда</h3>
+                    <p>Ближайшая к нам крупная галактика, находящаяся на расстоянии 2.5 миллионов световых лет. Через 4 миллиарда лет столкнется с Млечным Путем.</p>
+                    <span class="galaxy-type">Спиральная галактика</span>
+                </div>
+            </div>
+            
+            <div class="galaxy-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="galaxy-image whirlpool"></div>
+                <div class="galaxy-info">
+                    <h3>Водоворот</h3>
+                    <p>Классическая спиральная галактика M51, известная своими четко определенными рукавами и взаимодействием с соседней галактикой.</p>
+                    <span class="galaxy-type">Спиральная галактика</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phenomena Section -->
+    <section id="phenomena" class="section phenomena-section">
+        <h2 class="section-title">Космические Феномены</h2>
+        <p class="section-subtitle">Удивительные явления во Вселенной</p>
+        
+        <div class="phenomena-grid">
+            <div class="phenomenon-card" data-aos="flip-left">
+                <div class="phenomenon-icon">🕳️</div>
+                <h3>Черные Дыры</h3>
+                <p>Области пространства-времени с настолько сильной гравитацией, что ничто, даже свет, не может покинуть их.</p>
+            </div>
+            
+            <div class="phenomenon-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="phenomenon-icon">💫</div>
+                <h3>Нейтронные Звезды</h3>
+                <p>Чрезвычайно плотные остатки массивных звезд, содержащие массу Солнца в радиусе 10 км.</p>
+            </div>
+            
+            <div class="phenomenon-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="phenomenon-icon">💥</div>
+                <h3>Сверхновые</h3>
+                <p>Мощные взрывы звезд, которые на короткое время могут затмить всю галактику.</p>
+            </div>
+            
+            <div class="phenomenon-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="phenomenon-icon">🌠</div>
+                <h3>Квазары</h3>
+                <p>Невероятно яркие активные ядра галактик, питаемые сверхмассивными черными дырами.</p>
+            </div>
+            
+            <div class="phenomenon-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="phenomenon-icon">🌌</div>
+                <h3>Темная Материя</h3>
+                <p>Невидимая материя, составляющая около 85% массы Вселенной.</p>
+            </div>
+            
+            <div class="phenomenon-card" data-aos="flip-left" data-aos-delay="500">
+                <div class="phenomenon-icon">⚡</div>
+                <h3>Гравитационные Волны</h3>
+                <p>Рябь в пространстве-времени, создаваемая массивными космическими событиями.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration Section -->
+    <section id="explore" class="section explore-section">
+        <h2 class="section-title">Исследование Космоса</h2>
+        <p class="section-subtitle">Путешествие человечества к звездам</p>
+        
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-date">1957</div>
+                <div class="timeline-content">
+                    <div class="timeline-image sputnik-img"></div>
+                    <h3>Спутник-1</h3>
+                    <p>Первый искусственный спутник Земли, открывший космическую эру</p>
+                    <div class="timeline-details">
+                        <span class="timeline-tag">🚀 СССР</span>
+                        <span class="timeline-tag">🌍 Орбита</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-date">1961</div>
+                <div class="timeline-content">
+                    <div class="timeline-image gagarin-img"></div>
+                    <h3>Юрий Гагарин</h3>
+                    <p>Первый человек в космосе совершил исторический полет на корабле "Восток-1"</p>
+                    <div class="timeline-details">
+                        <span class="timeline-tag">👨‍🚀 Первый полет</span>
+                        <span class="timeline-tag">⏱️ 108 минут</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-date">1969</div>
+                <div class="timeline-content">
+                    <div class="timeline-image apollo-img"></div>
+                    <h3>Аполлон-11</h3>
+                    <p>Первая высадка человека на Луну - "Маленький шаг для человека, но гигантский скачок для человечества"</p>
+                    <div class="timeline-details">
+                        <span class="timeline-tag">🌙 Луна</span>
+                        <span class="timeline-tag">👨‍🚀 Армстронг</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-date">1990</div>
+                <div class="timeline-content">
+                    <div class="timeline-image hubble-img"></div>
+                    <h3>Телескоп Хаббл</h3>
+                    <p>Космический телескоп, изменивший наше понимание Вселенной своими невероятными изображениями</p>
+                    <div class="timeline-details">
+                        <span class="timeline-tag">🔭 Телескоп</span>
+                        <span class="timeline-tag">📷 1.5M+ фото</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-date">2012</div>
+                <div class="timeline-content">
+                    <div class="timeline-image voyager-img"></div>
+                    <h3>Вояджер-1</h3>
+                    <p>Первый рукотворный объект, покинувший Солнечную систему и вошедший в межзвездное пространство</p>
+                    <div class="timeline-details">
+                        <span class="timeline-tag">🌌 Межзвездье</span>
+                        <span class="timeline-tag">📡 Активен</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-date">2021</div>
+                <div class="timeline-content">
+                    <div class="timeline-image jwst-img"></div>
+                    <h3>Телескоп Джеймс Уэбб</h3>
+                    <p>Новейший и самый мощный космический телескоп для изучения ранней Вселенной в инфракрасном диапазоне</p>
+                    <div class="timeline-details">
+                        <span class="timeline-tag">🔬 Инфракрасный</span>
+                        <span class="timeline-tag">✨ Революционный</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Star Map Section -->
+    <section class="section starmap-section">
+        <h2 class="section-title">Карта Звездного Неба</h2>
+        <p class="section-subtitle">Интерактивное созвездие - наведите курсор на звезды</p>
+        
+        <div class="starmap-container">
+            <canvas id="starmap-canvas"></canvas>
+            <div class="starmap-info">
+                <div id="constellation-name" class="constellation-name">Наведите на созвездие</div>
+                <div id="constellation-desc" class="constellation-desc"></div>
+            </div>
+            <div class="starmap-legend">
+                <div class="legend-item">
+                    <span class="legend-star bright"></span>
+                    <span>Яркие звезды</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-star medium"></span>
+                    <span>Средние звезды</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-star dim"></span>
+                    <span>Тусклые звезды</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="section interactive-section">
+        <h2 class="section-title">Интерактивное Исследование</h2>
+        <div class="interactive-container">
+            <div class="space-fact-generator">
+                <h3>Случайный факт о космосе</h3>
+                <div id="fact-display" class="fact-display">
+                    Нажмите кнопку, чтобы узнать удивительный факт о Вселенной!
+                </div>
+                <button id="generate-fact" class="btn btn-primary">Новый факт</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section quiz-section">
+        <h2 class="section-title" data-i18n="quiz.title">Космическая Викторина</h2>
+        <p class="section-subtitle" data-i18n="quiz.subtitle">Проверьте свои знания о Вселенной!</p>
+        
+        <div class="quiz-container">
+            <div id="quiz-start" class="quiz-start">
+                <div class="quiz-intro">
+                    <div class="quiz-icon">🚀</div>
+                    <h3>Готовы испытать свои знания?</h3>
+                    <p>Ответьте на 10 вопросов о космосе, планетах и астрономии</p>
+                    <div class="difficulty-selector">
+                        <h4>Выберите уровень сложности:</h4>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn" data-difficulty="easy">
+                                <span class="difficulty-emoji">⭐</span>
+                                <span>Легкий</span>
+                            </button>
+                            <button class="difficulty-btn active" data-difficulty="medium">
+                                <span class="difficulty-emoji">⭐⭐</span>
+                                <span>Средний</span>
+                            </button>
+                            <button class="difficulty-btn" data-difficulty="hard">
+                                <span class="difficulty-emoji">⭐⭐⭐</span>
+                                <span>Сложный</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button id="start-quiz-btn" class="btn btn-primary">Начать викторину</button>
+                </div>
+            </div>
+            
+            <div id="quiz-game" class="quiz-game" style="display: none;">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+                    <div class="quiz-info">
+                        <span id="quiz-question-number">Вопрос 1/10</span>
+                        <span id="quiz-score">Баллы: 0</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-question-container">
+                    <h3 id="quiz-question" class="quiz-question"></h3>
+                    <div id="quiz-options" class="quiz-options"></div>
+                </div>
+            </div>
+            
+            <div id="quiz-results" class="quiz-results" style="display: none;">
+                <div class="results-content">
+                    <div class="results-icon" id="results-icon">🏆</div>
+                    <h3 id="results-title">Отличный результат!</h3>
+                    <div class="results-score">
+                        <div class="score-circle">
+                            <span id="final-score">0</span>
+                            <span class="score-total">/10</span>
+                        </div>
+                    </div>
+                    <p id="results-message">Вы настоящий знаток космоса!</p>
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Правильных ответов</span>
+                            <span class="stat-value" id="correct-answers">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Неправильных ответов</span>
+                            <span class="stat-value" id="wrong-answers">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Точность</span>
+                            <span class="stat-value" id="accuracy">0%</span>
+                        </div>
+                    </div>
+                    <button id="restart-quiz-btn" class="btn btn-primary">Пройти еще раз</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Missions Section -->
+    <section id="missions" class="section missions-section">
+        <h2 class="section-title" data-i18n="missions.title">Космические Миссии</h2>
+        <p class="section-subtitle" data-i18n="missions.subtitle">Великие достижения человечества в освоении космоса</p>
+        
+        <div class="missions-grid">
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-image hubble-img"></div>
+                <div class="mission-badge active" data-i18n="missions.badge.active">Активна</div>
+                <div class="mission-content">
+                    <h3 data-i18n="missions.hubble.name">Телескоп Хаббл</h3>
+                    <div class="mission-meta">
+                        <span class="mission-year">📅 1990 - настоящее время</span>
+                        <span class="mission-agency">🚀 NASA/ESA</span>
+                    </div>
+                    <p data-i18n="missions.hubble.desc">Космический телескоп, который революционизировал наше понимание Вселенной, предоставив невероятные изображения далеких галактик, туманностей и планет.</p>
+                    <div class="mission-achievements">
+                        <h4 data-i18n="missions.achievements">Достижения:</h4>
+                        <ul>
+                            <li data-i18n="missions.hubble.ach1">Определение возраста Вселенной</li>
+                            <li data-i18n="missions.hubble.ach2">Открытие темной энергии</li>
+                            <li data-i18n="missions.hubble.ach3">1.5 миллиона наблюдений</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="mission-image jwst-img"></div>
+                <div class="mission-badge active" data-i18n="missions.badge.active">Активна</div>
+                <div class="mission-content">
+                    <h3 data-i18n="missions.jwst.name">Телескоп Джеймс Уэбб</h3>
+                    <div class="mission-meta">
+                        <span class="mission-year">📅 2021 - настоящее время</span>
+                        <span class="mission-agency">🚀 NASA/ESA/CSA</span>
+                    </div>
+                    <p data-i18n="missions.jwst.desc">Самый мощный космический телескоп, способный заглянуть в раннюю Вселенную и изучать формирование первых галактик и звезд.</p>
+                    <div class="mission-achievements">
+                        <h4 data-i18n="missions.achievements">Достижения:</h4>
+                        <ul>
+                            <li data-i18n="missions.jwst.ach1">Самые глубокие изображения космоса</li>
+                            <li data-i18n="missions.jwst.ach2">Изучение экзопланет</li>
+                            <li data-i18n="missions.jwst.ach3">Инфракрасная астрономия</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="mission-image voyager-img"></div>
+                <div class="mission-badge active" data-i18n="missions.badge.active">Активна</div>
+                <div class="mission-content">
+                    <h3 data-i18n="missions.voyager.name">Вояджер 1 и 2</h3>
+                    <div class="mission-meta">
+                        <span class="mission-year">📅 1977 - настоящее время</span>
+                        <span class="mission-agency">🚀 NASA</span>
+                    </div>
+                    <p data-i18n="missions.voyager.desc">Самые дальние рукотворные объекты от Земли, исследовавшие внешние планеты и вышедшие за пределы Солнечной системы.</p>
+                    <div class="mission-achievements">
+                        <h4 data-i18n="missions.achievements">Достижения:</h4>
+                        <ul>
+                            <li data-i18n="missions.voyager.ach1">Изучение Юпитера и Сатурна</li>
+                            <li data-i18n="missions.voyager.ach2">Выход в межзвездное пространство</li>
+                            <li data-i18n="missions.voyager.ach3">Золотая пластинка с посланием</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-image perseverance-img"></div>
+                <div class="mission-badge active" data-i18n="missions.badge.active">Активна</div>
+                <div class="mission-content">
+                    <h3 data-i18n="missions.perseverance.name">Марсоход Perseverance</h3>
+                    <div class="mission-meta">
+                        <span class="mission-year">📅 2020 - настоящее время</span>
+                        <span class="mission-agency">🚀 NASA</span>
+                    </div>
+                    <p data-i18n="missions.perseverance.desc">Современный марсоход, исследующий древнее озеро на Марсе в поисках признаков прошлой жизни и собирающий образцы для будущей доставки на Землю.</p>
+                    <div class="mission-achievements">
+                        <h4 data-i18n="missions.achievements">Достижения:</h4>
+                        <ul>
+                            <li data-i18n="missions.perseverance.ach1">Первый полет вертолета на другой планете</li>
+                            <li data-i18n="missions.perseverance.ach2">Производство кислорода на Марсе</li>
+                            <li data-i18n="missions.perseverance.ach3">Сбор образцов грунта</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="mission-image iss-img"></div>
+                <div class="mission-badge active" data-i18n="missions.badge.active">Активна</div>
+                <div class="mission-content">
+                    <h3 data-i18n="missions.iss.name">Международная Космическая Станция</h3>
+                    <div class="mission-meta">
+                        <span class="mission-year">📅 1998 - настоящее время</span>
+                        <span class="mission-agency">🚀 NASA/Роскосмос/ESA</span>
+                    </div>
+                    <p data-i18n="missions.iss.desc">Крупнейшая орбитальная станция, служащая домом для космонавтов и площадкой для научных исследований в условиях невесомости.</p>
+                    <div class="mission-achievements">
+                        <h4 data-i18n="missions.achievements">Достижения:</h4>
+                        <ul>
+                            <li data-i18n="missions.iss.ach1">Более 20 лет непрерывного пребывания человека</li>
+                            <li data-i18n="missions.iss.ach2">3000+ научных экспериментов</li>
+                            <li data-i18n="missions.iss.ach3">Международное сотрудничество</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="mission-image apollo-img"></div>
+                <div class="mission-badge completed" data-i18n="missions.badge.completed">Завершена</div>
+                <div class="mission-content">
+                    <h3 data-i18n="missions.apollo.name">Аполлон-11</h3>
+                    <div class="mission-meta">
+                        <span class="mission-year">📅 1969</span>
+                        <span class="mission-agency">🚀 NASA</span>
+                    </div>
+                    <p data-i18n="missions.apollo.desc">Историческая миссия, в ходе которой человек впервые ступил на Луну. "Маленький шаг для человека, но гигантский скачок для человечества."</p>
+                    <div class="mission-achievements">
+                        <h4 data-i18n="missions.achievements">Достижения:</h4>
+                        <ul>
+                            <li data-i18n="missions.apollo.ach1">Первая высадка на Луну</li>
+                            <li data-i18n="missions.apollo.ach2">Сбор 21.5 кг лунного грунта</li>
+                            <li data-i18n="missions.apollo.ach3">Вдохновила поколения</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel">
+        <button id="admin-toggle" class="admin-toggle" aria-label="Открыть админ-панель">⚙️</button>
+        <div id="admin-content" class="admin-content">
+            <div class="admin-header">
+                <h3>Админ-панель</h3>
+                <button class="admin-close" aria-label="Закрыть админ-панель">✕</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="facts">Факты</button>
+                <button class="admin-tab" data-tab="stats">Статистика</button>
+            </div>
+            <div class="admin-body">
+                <div id="admin-facts" class="admin-tab-content active">
+                    <h4>Управление фактами о космосе</h4>
+                    <div class="admin-form">
+                        <textarea id="new-fact" placeholder="Добавить новый факт..." rows="4"></textarea>
+                        <button id="add-fact-btn" class="btn btn-primary">Добавить факт</button>
+                    </div>
+                    <div id="facts-list" class="facts-list"></div>
+                </div>
+                <div id="admin-stats" class="admin-tab-content">
+                    <h4>Статистика сайта</h4>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-value" id="total-visits">0</span>
+                            <span class="stat-label">Посещений</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="quiz-completed">0</span>
+                            <span class="stat-label">Викторин пройдено</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="planets-clicked">0</span>
+                            <span class="stat-label">Кликов по планетам</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="facts-generated">0</span>
+                            <span class="stat-label">Фактов сгенерировано</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О проекте</h3>
+                <p>Исследуйте чудеса Вселенной через интерактивный образовательный опыт</p>
+            </div>
+            <div class="footer-section">
+                <h3>Ресурсы</h3>
+                <ul>
+                    <li><a href="#">NASA</a></li>
+                    <li><a href="#">ESA</a></li>
+                    <li><a href="#">Роскосмос</a></li>
+                    <li><a href="#">Научные статьи</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>info@astronomy.ru</p>
+                <p>© 2025 Астрономия. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <script>
+        // Wait for Three.js to load
+        window.addEventListener('load', function() {
+            console.log('✅ All scripts loaded');
+            if (typeof THREE === 'undefined') {
+                console.error('❌ Three.js not loaded! 3D will not work.');
+            } else {
+                console.log('✅ Three.js loaded successfully');
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

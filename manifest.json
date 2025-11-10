@@ -1,0 +1,64 @@
+{
+  "name": "Астрономия - Исследование Космоса",
+  "short_name": "Астрономия",
+  "description": "Интерактивный образовательный сайт о космосе, планетах и астрономии",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "lang": "ru",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%236366f1'/><circle cx='50' cy='50' r='35' fill='%238b5cf6'/><circle cx='50' cy='50' r='25' fill='%23ec4899'/><circle cx='50' cy='50' r='15' fill='%23fff'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%236366f1'/><circle cx='50' cy='50' r='35' fill='%238b5cf6'/><circle cx='50' cy='50' r='25' fill='%23ec4899'/><circle cx='50' cy='50' r='15' fill='%23fff'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "entertainment"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='1280' height='720' fill='%23050816'/><text x='640' y='360' text-anchor='middle' fill='%236366f1' font-size='48' font-family='sans-serif'>Астрономия</text></svg>",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Планеты",
+      "short_name": "Планеты",
+      "description": "Исследовать планеты солнечной системы",
+      "url": "/#planets",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%233b82f6'/></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Викторина",
+      "short_name": "Викторина",
+      "description": "Проверить знания о космосе",
+      "url": "/#quiz",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='70' text-anchor='middle' fill='%238b5cf6' font-size='60'>🚀</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
+
